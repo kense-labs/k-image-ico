@@ -1,4 +1,4 @@
-namespace core;
+namespace image_ico_core;
 
 import std;
 

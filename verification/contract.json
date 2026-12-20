@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K ICO/CUR 图标目录解析器，解码 ICONDIR 与 ICONDIRENTRY(0 映射到 256px)，校验偏移不越界并选出最接近目标尺寸的条目。",
+  "domain": "类型码(1/2/3)、条目数 0..3、越界偏移与目标尺寸共 32 组图标目录验证。",
+  "mutant": [
+    "    if off < dir_end || sz <= 0 || off + sz > data.len {",
+    "    if off < dir_end || sz <= 0 || off + sz > data.len + 16 {"
+  ]
+}

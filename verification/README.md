@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `d1a2fa36c0096d1cb1dd25c4db2e833dee7bfac0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `efaaa53ce4eb742a6b259eea613d3955acbb1393`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为纯 K ICO/CUR 图标目录解析器，解码 ICONDIR 与 ICONDIRENTRY(0 映射到 256px)，校验偏移不越界并选出最接近目标尺寸的条目。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 6 个，为假的有 18 个。
 - 输入边界为类型码(1/2/3)、条目数 0..3、越界偏移与目标尺寸共 32 组图标目录验证。

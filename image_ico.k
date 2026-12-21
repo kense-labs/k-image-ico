@@ -12,7 +12,7 @@ struct IconCatalog {
     max_size:  i64  = 0,
 }
 
-fn ico_diagnostic(rc: i64) -> const u8[:] {
+inline fn ico_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_icondir_header"; }
     if rc == 2 { return "empty_icon_directory"; }
@@ -20,11 +20,11 @@ fn ico_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn build_ico_fixture(ico_type: i64, count: i64, corrupt_bounds: bool) -> u8[>..] {
+inline fn build_ico_fixture(ico_type: i64, count: i64, corrupt_bounds: bool) -> u8[>..] {
     return image_ico_core::build_ico(ico_type, count, corrupt_bounds);
 }
 
-fn list_icons(data: const u8[:], target_size: i64) -> IconCatalog {
+inline fn list_icons(data: const u8[:], target_size: i64) -> IconCatalog {
     if data.len < 6 || image_ico_core::u16_le(data, 0) != 0 {
         return IconCatalog { ok: false, rc: 1, .. };
     }
@@ -44,8 +44,8 @@ fn list_icons(data: const u8[:], target_size: i64) -> IconCatalog {
     var best_diff: i64 = 1000000;
     var max_s:     i64 = 0;
     for i in 0..count {
-        let eo = 6 + i * 16;
-        let rw = data[eo] as i64;
+        let eo = 6 + (i << 4);
+        let rw = (if eo >= 0 && eo < data.len { data[eo] } else { 0 }) as i64;
         let w = if rw == 0 { 256 } else { rw };
         let sz = image_ico_core::u32_le(data, eo + 8);
         let off = image_ico_core::u32_le(data, eo + 12);
